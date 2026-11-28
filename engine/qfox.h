@@ -162,6 +162,11 @@ int  qf_slot_name(int slot, char *out, size_t n);
  * new length, -1 on a bad move id, -2 if scratch could not be allocated. */
 int  qf_optimize(int *moves, int n);
 void qf_pmap(const QfCube *c, QfPMap *m);
+/* Apply one move to a packed cube map in place. The packed map tracks all
+ * piece slots at once, so this is the fast path used by the IDA* search
+ * and the last-layer book scan. Equivalent to qf_apply on a QfCube built
+ * from `m`, but without materialising the facelets. */
+void qf_pmap_apply(QfPMap *m, int move);
 
 /* ---- coordinates & tables --------------------------------------------- */
 QfCoord  qf_coord_new(const QfCoordSpec *spec);
