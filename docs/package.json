@@ -1,0 +1,17 @@
+{
+  "name": "qfox-docs",
+  "type": "module",
+  "version": "1.0.0",
+  "description": "Q-FOX Algorithm documentation site — built with Astro + Starlight.",
+  "scripts": {
+    "dev": "astro dev",
+    "start": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "astro": "astro"
+  },
+  "dependencies": {
+    "@astrojs/starlight": "^0.40.0",
+    "astro": "^6.4.7"
+  }
+}
