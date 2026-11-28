@@ -1,0 +1,151 @@
+/**
+ * Q-FOX documentation — custom theme overrides for Starlight.
+ *
+ * The palette is the Q-FOX brand carried over from the app: a warm fox-orange
+ * accent (#ff7a1a) on a calm dark ground, with mint = đúng, rose = sai, sky =
+ * thông tin. This file only retunes Starlight's theme variables and adds the
+ * craft details (depth, focus, selection) so the docs read as part of the same
+ * system as the app — not a second, unrelated stylesheet.
+ */
+
+:root {
+  /* Q-FOX palette (hex only) */
+  --sl-color-accent: #ff7a1a;
+  --sl-color-accent-highlight: #ffb03a;
+  --sl-color-accent-contrast: #1a0c02;
+
+  --sl-color-text: #e9edf5;
+  --sl-color-text-light: #8d99b0;
+  --sl-color-text-accent: #ff7a1a;
+  --sl-color-border: #2a3242;
+  --sl-color-bg: #0b0e14;
+  --sl-color-bg-alt: #151b27;
+  --sl-color-bg-offset: #18202e;
+
+  --sl-color-hairline: #2a3242;
+
+  /* fonts: the app ships Geist; match it where the font is available */
+  --sl-font-body: "Geist", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --sl-font-heading: "Geist", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --sl-font-mono: "Geist Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas,
+    monospace;
+
+  --sl-shadow-card: 0 1px 2px rgba(8, 11, 18, 0.35), 0 2px 8px rgba(8, 11, 18, 0.18);
+  --sl-shadow-card-hover: 0 2px 4px rgba(8, 11, 18, 0.4), 0 8px 24px rgba(8, 11, 18, 0.22);
+}
+
+/* a real focus ring: gap then the accent, on every interactive element */
+:where(a, button, input, select, textarea, [tabindex]):focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 2px var(--sl-color-bg), 0 0 0 4px var(--sl-color-accent);
+  border-radius: 4px;
+}
+
+/* text selection carries the accent, so selecting reads as part of the system */
+::selection {
+  background: color-mix(in oklab, var(--sl-color-accent) 32%, transparent);
+  color: var(--sl-color-text);
+}
+
+/* caret in code/inputs */
+:where(input, textarea, [contenteditable]) {
+  caret-color: var(--sl-color-accent);
+}
+
+/* code blocks: warm themed ground, matching the app's mono treatment */
+.sl-md code,
+.astro-code,
+.astro-code span {
+  font-family: var(--sl-font-mono);
+}
+.astro-code {
+  border-radius: 8px;
+  box-shadow: var(--sl-shadow-card);
+}
+
+/* inline code: a soft surface, not a flat tint */
+.sl-md :not(pre) > code {
+  background: color-mix(in oklab, var(--sl-color-accent) 14%, transparent);
+  border: 1px solid color-mix(in oklab, var(--sl-color-accent) 22%, transparent);
+  color: var(--sl-color-text-accent);
+  border-radius: 5px;
+  padding: 0.1em 0.35em;
+  font-size: 0.88em;
+}
+
+/* links lift on hover with the accent */
+.sl-md a {
+  text-decoration: none;
+}
+.sl-md a:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* table rows get a hairline grid and a hover that belongs to the palette */
+.sl-md table {
+  border-radius: 8px;
+  overflow: hidden;
+}
+.sl-md thead th {
+  border-bottom: 1px solid var(--sl-color-border);
+}
+.sl-md tbody tr:hover {
+  background: color-mix(in oklab, var(--sl-color-accent) 8%, transparent);
+}
+
+/* sidebar active link: a real accent bar, not just colour */
+.sidebar nav a[aria-current="page"] {
+  background: color-mix(in oklab, var(--sl-color-accent) 14%, transparent);
+  box-shadow: inset 2px 0 0 var(--sl-color-accent);
+}
+
+/* the header gets a hairline lift so it reads as a physical layer */
+.site-header {
+  box-shadow: 0 1px 0 var(--sl-color-hairline);
+}
+
+/* card/surface depth */
+.card,
+.sl-card {
+  box-shadow: var(--sl-shadow-card);
+  transition: box-shadow 180ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+/* a quiet, authored entrance for the main content — one moment per page */
+.sl-main {
+  animation: qfox-rise 420ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+@keyframes qfox-rise {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* respect reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    transition-duration: 0.001ms !important;
+  }
+  .sl-main {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* narrow screens: keep the sidebar and content from crowding */
+@media (max-width: 639px) {
+  .sl-md h1,
+  .sl-md h2,
+  .sl-md h3 {
+    letter-spacing: -0.02em;
+  }
+}

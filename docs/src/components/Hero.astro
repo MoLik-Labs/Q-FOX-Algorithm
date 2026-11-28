@@ -1,0 +1,143 @@
+---
+// A landing hero for the Q-FOX docs — the fox-orange mark and a one-line promise.
+const stats = [
+  { k: '196', v: 'thuật toán lớp cuối' },
+  { k: '5', v: 'cấp độ từ newbie đến bậc thầy' },
+  { k: '31.85', v: 'htm — Q-FOX tinh hoa' },
+  { k: '77.1%', v: 'phủ sách lớp cuối' },
+];
+---
+
+<section class="hero">
+  <div class="hero__mark" aria-hidden="true">
+    <svg viewBox="0 0 64 64">
+      <defs>
+        <linearGradient id="qfx-hero" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#ffb03a" />
+          <stop offset="1" stop-color="#ff5f1f" />
+        </linearGradient>
+      </defs>
+      <path d="M15 22 18.5 7 28 16.5Z" fill="url(#qfx-hero)" />
+      <path d="M49 22 45.5 7 36 16.5Z" fill="url(#qfx-hero)" />
+      <path d="M32 15 49 24.5 32 34 15 24.5Z" fill="#ffc463" />
+      <path d="M15 24.5 32 34v19L15 43.5Z" fill="#ff7a1a" />
+      <path d="M49 24.5 32 34v19l17-9.5Z" fill="#d94f0d" />
+    </svg>
+  </div>
+  <p class="hero__eyebrow">Q-FOX algorithm engine</p>
+  <h1>Học giải rubik, phá kỷ lục của chính mình.</h1>
+  <p class="hero__lede">
+    Mọi thuật toán đều do engine C giải viết từ đầu tạo ra, được kiểm chứng lại trước khi
+    xuất bản. Một lộ trình 5 cấp độ, sách tra lớp cuối optimal, và bảng kỷ lục cá nhân.
+  </p>
+  <div class="hero__cta">
+    <a class="btn btn--primary" href="/guides/getting-started/">Bắt đầu học</a>
+    <a class="btn" href="/reference/methods/">Xem các phương pháp</a>
+  </div>
+  <ul class="hero__stats">
+    {stats.map((s) => (
+      <li>
+        <span class="stat__v">{s.k}</span>
+        <span class="stat__k">{s.v}</span>
+      </li>
+    ))}
+  </ul>
+</section>
+
+<style>
+  .hero {
+    padding: 2.5rem 0 1.5rem;
+    border-bottom: 1px solid var(--sl-color-border);
+    margin-bottom: 2rem;
+  }
+  .hero__mark {
+    width: 72px;
+    height: 72px;
+    margin-bottom: 1.25rem;
+    filter: drop-shadow(0 10px 28px color-mix(in oklab, var(--sl-color-accent) 38%, transparent));
+  }
+  .hero__eyebrow {
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    font-size: 0.78rem;
+    color: var(--sl-color-accent);
+    margin: 0 0 0.5rem;
+    font-weight: 600;
+  }
+  .hero h1 {
+    font-size: clamp(1.9rem, 1.4rem + 2.4vw, 2.9rem);
+    line-height: 1.1;
+    letter-spacing: -0.03em;
+    margin: 0 0 0.75rem;
+    font-weight: 600;
+  }
+  .hero__lede {
+    color: var(--sl-color-text-light);
+    max-width: 68ch;
+    font-size: 1.05rem;
+    line-height: 1.6;
+    margin: 0 0 1.5rem;
+  }
+  .hero__cta {
+    display: flex;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+    margin-bottom: 2rem;
+  }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    height: 44px;
+    padding: 0 1.25rem;
+    border-radius: 8px;
+    font-weight: 500;
+    font-size: 0.95rem;
+    border: 1px solid var(--sl-color-border);
+    background: var(--sl-color-bg-alt);
+    color: var(--sl-color-text);
+    text-decoration: none;
+    transition: transform 120ms cubic-bezier(0.2, 0.8, 0.2, 1),
+      box-shadow 180ms cubic-bezier(0.2, 0.8, 0.2, 1), background 180ms;
+  }
+  .btn:hover {
+    transform: translateY(-1px);
+    box-shadow: var(--sl-shadow-card-hover);
+    text-decoration: none;
+  }
+  .btn--primary {
+    background: var(--sl-color-accent);
+    color: var(--sl-color-accent-contrast);
+    border-color: var(--sl-color-accent);
+    font-weight: 600;
+  }
+  .hero__stats {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+    gap: 1rem;
+    max-width: 640px;
+  }
+  .hero__stats li {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    padding: 0.85rem 1rem;
+    background: var(--sl-color-bg-alt);
+    border: 1px solid var(--sl-color-border);
+    border-radius: 12px;
+    box-shadow: var(--sl-shadow-card);
+  }
+  .stat__v {
+    font-size: 1.6rem;
+    font-weight: 600;
+    color: var(--sl-color-text);
+    line-height: 1.1;
+    font-variant-numeric: tabular-nums;
+  }
+  .stat__k {
+    font-size: 0.8rem;
+    color: var(--sl-color-text-light);
+  }
+</style>
